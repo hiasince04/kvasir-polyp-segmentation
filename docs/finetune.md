@@ -67,3 +67,7 @@
 - **실제 실습에서 확인할 범위** · 이번 후속 실험에서 사용자의 실제 검수 기록과 Colab GPU의 업로드·학습은 실행하지 않았습니다.
 
 공식 Simula 배포와 원저자 Kaggle v3 경로를 지원합니다. 검수 단계에서 사용한 데이터 ZIP의 SHA-256을 우선하며, 공식 경로에서 같은 버전을 받기 어려우면 첫 셀의 `LOCAL_ARCHIVE`에 보관 중인 원본 ZIP 경로를 적을 수 있습니다. [Simula 이용 조건](https://datasets.simula.no/kvasir-seg/) · [원저자 Kaggle 배포본](https://www.kaggle.com/datasets/debeshjha1/kvasirseg) · [Jha et al., 2020](https://doi.org/10.1007/978-3-030-37734-2_37)
+
+## 후속 업데이트: 검수 모드와 후보 출처
+
+기존 `prediction` ZIP 및 새 `annotation` ZIP을 한 세션씩 처리합니다. `annotation`은 후보 마스크 해시와 검수 전 PNG, val_audit ID를 대조합니다. 모드 및 출처가 결과 메타데이터와 사례 CSV에 기록됩니다. 기존 모델 체크포인트 해시, 분할 검증, 동일 학습 순서·조건, 보류 제외, 변경 없음 생략 및 기존 테스트셋 재사용 제약은 그대로 유지합니다. 서로 다른 검수 세션을 병합하지 않으며, A/B 결과는 동일 세션에서 라벨 변경 효과만 탐색합니다. 실제 성능 향상은 실행 결과 없이는 단정하지 않습니다.
