@@ -1,0 +1,5 @@
+experiment,metric,n,groups,start,A,B,delta,ci95_low,ci95_high,interpretation,source
+oracle,dice,100,100,0.840598,0.844761,0.838884,-0.005876,-0.020954,0.007480,inconclusive,user_reported_colab_summary
+oracle,boundary_f1,100,100,0.488392,0.479584,0.477517,-0.002068,-0.026979,0.022374,inconclusive,user_reported_colab_summary
+replay,dice,100,100,0.840598,0.845280,0.848752,0.003473,-0.005512,0.012595,inconclusive,user_reported_colab_summary
+replay,boundary_f1,100,100,0.488392,0.485167,0.485272,0.000105,-0.020259,0.020863,inconclusive,user_reported_colab_summary
