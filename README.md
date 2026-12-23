@@ -19,8 +19,7 @@
 자세한 실행법: [Research](docs/research.md), [Review](docs/review.md), [Fine-tune](docs/finetune.md).
 
 ## 추가 실험: Oracle 및 Replay A/B (2026-11-30 결과 정리)
-
-Oracle은 실제 사람 검수가 아닌 공개 참조 마스크 기반 모의 라벨 보정입니다. 기준 모델의 TTA 엔트로피로 val_audit 상위 20장을 먼저 선정하고, A는 예측 마스크, B는 공개 참조 마스크를 사용합니다. 초기 실험에서 뚜렷한 개선을 확인하지 못해 기존 train 80장을 양쪽 조건에 동일하게 추가하는 Replay 후속 실험을 수행했습니다.
+기준 모델의 TTA 엔트로피로 val_audit 상위 20장을 먼저 선정하고, A는 예측 마스크, B는 공개 참조 마스크를 사용합니다. 초기 실험에서 뚜렷한 개선을 확인하지 못해 기존 train 80장을 양쪽 조건에 동일하게 추가하는 Replay 후속 실험을 수행했습니다.
 
 | 지표 | 기준 모델 | Oracle A | Oracle B | Replay A | Replay B |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -29,9 +28,5 @@ Oracle은 실제 사람 검수가 아닌 공개 참조 마스크 기반 모의 �
 
 Replay B의 Dice는 기존 Oracle B 대비 약 +0.99%p, 시작 모델 대비 약 +0.82%p였습니다. Replay 내 B−A는 +0.003473 (짝지은 95% CI −0.005512~+0.012595)로 불확실합니다. Boundary F1은 시작 모델보다 낮았습니다. 기존 Oracle과 Replay의 업데이트 횟수(25회/125회)가 달라 Replay의 독립적 인과 효과는 입증되지 않았습니다.
 
-- [Oracle 설계 및 실행 결과](docs/oracle.md)
-- [Replay 설계 및 실행 결과](docs/replay.md)
-- [Replay Colab 실행](https://colab.research.google.com/github/hiasince04/kvasir-polyp-segmentation/blob/main/notebooks/Kvasir_Oracle_Replay_AB.ipynb)
-- [보고된 집계 수치 CSV](results/oracle_replay_summary.csv)
 
 수치 출처: 사용자가 전달한 Colab research/CUDA 결과 요약. 원본 결과 ZIP, 이미지별 평가 파일 및 체크포인트는 이 저장소에 포함되지 않았으며 독립적으로 재실행·검증하지 않았습니다. 단일 시드 및 기존 테스트셋 재사용에 따른 탐색적 결과로 해석합니다. 사람 검수 효과와 임상 성능은 입증하지 않습니다.
